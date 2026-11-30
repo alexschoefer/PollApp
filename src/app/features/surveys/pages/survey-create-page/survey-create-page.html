@@ -24,9 +24,12 @@
                 <section>
                     <div class="create-survey__questions">
                         @for (question of questionsArray.controls; track question; let i = $index) {
-                        <app-create-question [questionNumberIndex]="i"></app-create-question>
+                        <app-create-question 
+                            [questionNumberIndex]="i" 
+                            [answers]="getAnswersArray(i)"
+                            (addAnswer)="addAnswer($event)"></app-create-question>
                         }
-                        <button type="button" class="btn-add create-survey__add-question-btn">
+                        <button type="button" class="btn-add create-survey__add-question-btn" (click)="addQuestion()">
                             Add next question
                             <svg class="icon icon--add" width="20" height="20" viewBox="0 0 20 20" fill="white">
                                 <path

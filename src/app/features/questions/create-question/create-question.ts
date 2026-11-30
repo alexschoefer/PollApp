@@ -1,6 +1,6 @@
 import { Component, input, output } from '@angular/core';
 import { DeleteButton } from '../../../shared/components/delete-button/delete-button';
-import { ReactiveFormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormArray } from '@angular/forms';
 import { CreateAnswers } from '../../answers/create-answers/create-answers';
 
 
@@ -20,4 +20,9 @@ export class CreateQuestion {
    * 
    */
   questionNumberIndex = input<number>();
+
+  answers = input<FormArray>();
+  addAnswer = output<number>();
+
+
 }

@@ -16,6 +16,10 @@
             Allow multiple answers.
         </label>
     </div>
-    <app-create-answers></app-create-answers>
+    <app-create-answers
+        [questionNumberIndex]="questionNumberIndex()"
+        [answers]="answers()"
+        (addAnswer)="addAnswer.emit($event)"
+    ></app-create-answers>
 </section>
 
