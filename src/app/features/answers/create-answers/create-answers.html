@@ -1,7 +1,8 @@
 <section class="create-survey__add-answers">
+    @for (answer of answers()?.controls; track answer; let i = $index) {
     <div class="create-survey__answer">
         <div class="create-survey__answer-row">
-            <span class="create-survey_answerIndex">A.</span>
+            <span class="create-survey_answerIndex"> {{ getAnswerOptionLetter(i) }}.</span>
             <input type="text" class="survey__input--medium-width survey__input-field">
             <app-delete-button></app-delete-button>
         </div>
@@ -9,18 +10,10 @@
             This field cannot be empty!
         </p>
     </div>
-    <div class="create-survey__answer">
-        <div class="create-survey__answer-row">
-            <span class="create-survey_answerIndex">B.</span>
-            <input type="text" class="survey__input--medium-width survey__input-field">
-            <app-delete-button></app-delete-button>
-        </div>
-        <p class="error_message">
-            This field cannot be empty!
-        </p>
-    </div>
+    }
+
     <div class="create-survey__add-answer">
-        <button type="button" class="create-survey__add-btn">
+        <button type="button" class="create-survey__add-btn" (click)="getNextAnswerOption()">
             Add answer
             <svg class="create-survey__add-icon" width="16" height="16" viewBox="0 0 16 16">
                 <circle cx="8" cy="8" r="7" stroke="white" stroke-width="1.5" fill="none" />
