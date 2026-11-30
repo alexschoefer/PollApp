@@ -1,6 +1,14 @@
 import { Component, output } from '@angular/core';
 import { CreateSurvey } from '../../components/create-survey/create-survey';
 import { CreateQuestion } from '../../../questions/create-question/create-question';
+import {
+  FormArray,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+  AbstractControl,
+} from '@angular/forms';
 
 @Component({
   imports: [CreateSurvey, CreateQuestion],
@@ -13,9 +21,68 @@ export class SurveyCreatePage {
   close = output<void>();
 
   /**
+   * Creates the main form for a survey
+   * Validates some fields
+   */
+  surveyForm = new FormGroup({
+    title: new FormControl('', {
+      validators: [Validators.required],
+    }),
+    description: new FormControl(''),
+    end_date: new FormControl(''),
+    is_published: new FormControl(false),
+    category: new FormControl('', {
+      validators: [Validators.required],
+    }),
+    questions: new FormArray([]),
+  });
+
+  /**
+   * Initializes the survey creation form by adding the first question.
+   */
+  ngOnInit(): void {
+    this.addQuestion();
+  }
+
+  /**
    * Close the overlay for creating a survey
    */
   closeCreateSurveyOverlay() {
     this.close.emit();
+  }
+
+  /**
+   * Get the array with the questions from surveyform
+   */
+  get questionsArray() {
+    return this.surveyForm.get('questions') as FormArray;
+  }
+
+  addQuestion() {
+    const question = new FormGroup({
+      order_index: new FormControl(this.questionsArray.length + 1),
+      text: new FormControl('', Validators.required),
+      allow_multiple: new FormControl(false),
+      options: new FormArray([]),
+    });
+    this.questionsArray.push(question);
+    const questionIndex = this.questionsArray.length - 1;
+    this.addAnswer(questionIndex);
+    this.addAnswer(questionIndex);
+  }
+
+  getAnswersArray(questionIndex: number) {
+    return this.questionsArray.at(questionIndex).get('options') as FormArray;
+  }
+
+  addAnswer(questionIndex: number) {
+    const answerCharacter = ['A', 'B', 'C', 'D', 'E', 'F'];
+    const answersArray = this.getAnswersArray(questionIndex);
+    if (answersArray.length >= 6) return;
+    const answer = new FormGroup({
+      text: new FormControl('', Validators.required),
+      order_index: new FormControl(answerCharacter[answersArray.length]),
+    });
+    answersArray.push(answer);
   }
 }
