@@ -17,6 +17,9 @@ export class CreateAnswers {
   answers = input<FormArray>();
   addAnswer = output<number>();
 
+  deleteAnswerOption = output<number>();
+  answersOptionErrors: boolean[] = [];
+
   /**
    * Converts an index (0,1,2...) into a letter (A,B,C...)
    * @param index 
@@ -28,6 +31,15 @@ export class CreateAnswers {
 
   getNextAnswerOption() {
     this.addAnswer.emit(this.questionNumberIndex()!);    
+  }
+
+  /**
+   * 
+   * @param index 
+   */
+  onDeleteAnswerOption(index: number) {
+    this.deleteAnswerOption.emit(index);
+    this.answersOptionErrors.splice(index, 1);
   }
 
 }
