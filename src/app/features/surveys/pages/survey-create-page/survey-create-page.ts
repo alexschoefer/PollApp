@@ -85,4 +85,20 @@ export class SurveyCreatePage {
     });
     answersArray.push(answer);
   }
+
+  deleteAnswer(questionIndex: number, optionIndex: number) {
+    const answerCharacter = ['A', 'B', 'C', 'D', 'E', 'F'];
+    const answersArray = this.getAnswersArray(questionIndex);
+  
+    if (answersArray.length <= 2) {
+      const option = answersArray.at(optionIndex);
+      option.get('text')?.setValue('');
+      return;
+    }
+  
+    answersArray.removeAt(optionIndex);
+    answersArray.controls.forEach((o, i) => {
+      o.get('order_index')?.setValue(answerCharacter[i]);
+    });
+  }
 }

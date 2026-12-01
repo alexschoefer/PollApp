@@ -4,7 +4,7 @@
         <div class="create-survey__answer-row">
             <span class="create-survey_answerIndex"> {{ getAnswerOptionLetter(i) }}.</span>
             <input type="text" class="survey__input--medium-width survey__input-field">
-            <app-delete-button></app-delete-button>
+            <app-delete-button (delete)="onDeleteAnswerOption(i)"></app-delete-button>
         </div>
         <p class="error_message">
             This field cannot be empty!

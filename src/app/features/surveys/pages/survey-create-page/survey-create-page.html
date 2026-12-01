@@ -27,7 +27,9 @@
                         <app-create-question 
                             [questionNumberIndex]="i" 
                             [answers]="getAnswersArray(i)"
-                            (addAnswer)="addAnswer($event)"></app-create-question>
+                            (addAnswer)="addAnswer($event)"
+                            (deleteAnswerOption)="deleteAnswer(i, $event)"
+                        ></app-create-question>
                         }
                         <button type="button" class="btn-add create-survey__add-question-btn" (click)="addQuestion()">
                             Add next question

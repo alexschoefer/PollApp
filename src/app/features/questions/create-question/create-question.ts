@@ -24,5 +24,7 @@ export class CreateQuestion {
   answers = input<FormArray>();
   addAnswer = output<number>();
 
+  deleteAnswerOption = output<number>();
+
 
 }
