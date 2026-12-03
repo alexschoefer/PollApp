@@ -18,6 +18,14 @@ import {
 })
 export class SurveyCreatePage {
 
+  /**
+   * Indicates whether the overlay for publishing a survey is open or not.
+   */
+  isOverlayPublishOpen: boolean = false;
+
+  /**
+   * Event emitted when the overlay for creating a survey is closed.
+   */
   close = output<void>();
 
   /**
@@ -100,5 +108,17 @@ export class SurveyCreatePage {
     answersArray.controls.forEach((o, i) => {
       o.get('order_index')?.setValue(answerCharacter[i]);
     });
+  }
+
+  submitSurvey() {
+    this.openPublishOverlay();
+  }
+
+  openPublishOverlay() {
+    this.isOverlayPublishOpen = true;
+  }
+
+  closePublishOverlay() {
+    this.isOverlayPublishOpen = false;
   }
 }
