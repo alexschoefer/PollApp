@@ -109,7 +109,8 @@
     }
 }
 
-.btn-cancel, .btn-add {
+.btn-cancel,
+.btn-add {
     font-family: var(--font-family-button);
     font-size: var(--font-size-button);
     color: white;
@@ -124,5 +125,36 @@
 
     &:hover {
         background-color: var(--color-orange-quaternary-hover);
+    }
+}
+
+.btn-publish {
+    font-family: var(--font-family-button);
+    font-size: var(--font-size-button);
+    font-weight: var(--font-weight-extrabold);
+    margin-top: 24px;
+    @include mixins.flex-center;
+    gap: 8px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn--icon-check {
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+        content: '';
+        width: 0;
+        height: 18px;
+        margin-left: 0.5rem;
+        background: url('/assets/images/icons/check_icon.svg') no-repeat center;
+        background-size: contain;
+        transition: width 0.2s ease;
+    }
+
+    &:hover::after {
+        width: 18px;
     }
 }
