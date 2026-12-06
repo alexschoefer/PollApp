@@ -21,15 +21,22 @@
                 <!-- Create Basics of the Survey -->
                 <app-create-survey
                 [titleControl]="titleControl"
-                [categoryControl]="categoryControl">
+                [categoryControl]="categoryControl"
+                [descriptionControl]="descriptionControl"
+                [endDateControl]="endDateControl"
+                >
                 </app-create-survey>
                 <!-- Create Question Survey -->
                 <section>
                     <div class="create-survey__questions">
                         @for (question of questionsArray.controls; track question; let i = $index) {
-                        <app-create-question [questionNumberIndex]="i" [answers]="getAnswersArray(i)"
+                            <app-create-question
+                            [questionNumberIndex]="i"
+                            [question]="getQuestionGroup(i)"
+                            [answers]="getAnswersArray(i)"
                             (addAnswer)="addAnswer($event)"
-                            (deleteAnswerOption)="deleteAnswer(i, $event)"></app-create-question>
+                            (deleteAnswerOption)="deleteAnswer(i, $event)"
+                          ></app-create-question>
                         }
                         <button type="button" class="btn-add create-survey__add-question-btn" (click)="addQuestion()">
                             Add next question

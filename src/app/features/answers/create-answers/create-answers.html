@@ -1,11 +1,16 @@
 <section class="create-survey__add-answers">
     @for (answer of answers()?.controls; track answer; let i = $index) {
-    <div class="create-survey__answer">
+    <div class="create-survey__answer" [formGroup]="$any(answer)">
         <div class="create-survey__answer-row">
-            <span class="create-survey_answerIndex"> {{ getAnswerOptionLetter(i) }}.</span>
-            <input type="text" class="survey__input--medium-width survey__input-field">
+            <span class="create-survey_answerIndex">
+                {{ getAnswerOptionLetter(i) }}.
+            </span>
+
+            <input type="text" class="survey__input--medium-width survey__input-field" formControlName="text" />
+
             <app-delete-button (delete)="onDeleteAnswerOption(i)"></app-delete-button>
         </div>
+
         <p class="error_message">
             This field cannot be empty!
         </p>

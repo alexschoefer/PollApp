@@ -21,7 +21,12 @@
             <div class="create-survey__input-field-container">
                 <label class="create-survey__label">Set end date (optional)</label>
                 <div class="create-survey__input-field">
-                    <input type="date" [min]="today" class="survey__input--small-width survey__input-field">
+                    <input
+                        type="date"
+                        [min]="today"
+                        class="survey__input--small-width survey__input-field"
+                        [formControl]="endDateControl()"
+                    />
                     <app-delete-button></app-delete-button>
                 </div>
             </div>
@@ -40,7 +45,10 @@
         <div class="create-survey__input-field-container">
             <label class="create-survey__label">Describing text (optional)</label>
             <div class="create-survey__input-field">
-                <textarea class="survey__input--standard-width survey__input-field-textarea">
+                <textarea
+                class="survey__input--standard-width survey__input-field-textarea"
+                [formControl]="descriptionControl()"
+                >
                 </textarea>
                 <app-delete-button></app-delete-button>
             </div>

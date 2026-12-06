@@ -16,4 +16,6 @@ export class CreateSurvey {
   categories = SURVEY_CATEGORIES;
   titleControl = input.required<FormControl<string | null>>();
   categoryControl = input.required<FormControl<string | null>>();
+  descriptionControl = input.required<FormControl<string | null>>();
+  endDateControl = input.required<FormControl<string | null>>();
 }
