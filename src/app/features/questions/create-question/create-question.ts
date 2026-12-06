@@ -2,6 +2,7 @@ import { Component, input, output } from '@angular/core';
 import { DeleteButton } from '../../../shared/components/delete-button/delete-button';
 import { ReactiveFormsModule, FormArray } from '@angular/forms';
 import { CreateAnswers } from '../../answers/create-answers/create-answers';
+import { FormGroup } from '@angular/forms';
 
 
 @Component({
@@ -26,5 +27,6 @@ export class CreateQuestion {
 
   deleteAnswerOption = output<number>();
 
+  question = input.required<FormGroup>();
 
 }

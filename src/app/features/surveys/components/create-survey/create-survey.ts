@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { DropDown } from '../../../../shared/components/drop-down/drop-down';
 import { ReactiveFormsModule } from '@angular/forms';
 import { SURVEY_CATEGORIES } from '../../../../shared/constants/survey-categories';
 import { DeleteButton } from '../../../../shared/components/delete-button/delete-button';
+import { FormControl } from '@angular/forms';
 
 @Component({
   imports: [DropDown, ReactiveFormsModule, DeleteButton],
@@ -13,4 +14,8 @@ import { DeleteButton } from '../../../../shared/components/delete-button/delete
 export class CreateSurvey {
   today = new Date();
   categories = SURVEY_CATEGORIES;
+  titleControl = input.required<FormControl<string | null>>();
+  categoryControl = input.required<FormControl<string | null>>();
+  descriptionControl = input.required<FormControl<string | null>>();
+  endDateControl = input.required<FormControl<string | null>>();
 }

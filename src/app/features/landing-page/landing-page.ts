@@ -22,6 +22,7 @@ export class LandingPage {
    * The list of survey categories available for filtering surveys.
    */
   selectedCategory: string | null = null;
+  categoryOptions = ['All surveys', ...SURVEY_CATEGORIES];
 
   /**
    * Indicates whether the create survey dialog is open or closed.
