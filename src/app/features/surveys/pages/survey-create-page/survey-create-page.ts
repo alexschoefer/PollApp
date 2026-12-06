@@ -97,13 +97,13 @@ export class SurveyCreatePage {
   deleteAnswer(questionIndex: number, optionIndex: number) {
     const answerCharacter = ['A', 'B', 'C', 'D', 'E', 'F'];
     const answersArray = this.getAnswersArray(questionIndex);
-  
+
     if (answersArray.length <= 2) {
       const option = answersArray.at(optionIndex);
       option.get('text')?.setValue('');
       return;
     }
-  
+
     answersArray.removeAt(optionIndex);
     answersArray.controls.forEach((o, i) => {
       o.get('order_index')?.setValue(answerCharacter[i]);
@@ -121,4 +121,21 @@ export class SurveyCreatePage {
   closePublishOverlay() {
     this.isOverlayPublishOpen = false;
   }
+
+  /**
+   * Getter for the title control of the survey form.
+   * Helps in accessing the title control directly for validation and other operations.
+   */
+  get titleControl(): FormControl<string | null> {
+    return this.surveyForm.controls.title;
+  }
+
+  /**
+   * Getter for the category control of the survey form.
+   * Helps in accessing the category control directly for validation and other operations.
+   */
+  get categoryControl(): FormControl<string | null> {
+    return this.surveyForm.controls.category;
+  }
+
 }

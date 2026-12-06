@@ -11,9 +11,9 @@ import { SURVEY_CATEGORIES } from '../../constants/survey-categories';
 export class DropDown {
 
   /**
-   * The list of categories to be displayed in the dropdown. It includes a default option 'All surveys' followed by the categories defined in SURVEY_CATEGORIES.
+   * Categories or options supplied by the view that uses this dropdown.
    */
-  categories = ['All surveys', ...SURVEY_CATEGORIES];
+  categories = input.required<readonly string[]>();
 
   /**
    * The label for the dropdown, which is displayed as the trigger text. It can be set via input binding.

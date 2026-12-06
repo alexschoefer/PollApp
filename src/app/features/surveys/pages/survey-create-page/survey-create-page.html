@@ -19,7 +19,10 @@
             <!-- Survey Form -->
             <form class="create-survey__form_body">
                 <!-- Create Basics of the Survey -->
-                <app-create-survey></app-create-survey>
+                <app-create-survey
+                [titleControl]="titleControl"
+                [categoryControl]="categoryControl">
+                </app-create-survey>
                 <!-- Create Question Survey -->
                 <section>
                     <div class="create-survey__questions">
