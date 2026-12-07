@@ -18,4 +18,12 @@ export class CreateSurvey {
   categoryControl = input.required<FormControl<string | null>>();
   descriptionControl = input.required<FormControl<string | null>>();
   endDateControl = input.required<FormControl<string | null>>();
+
+  /**
+   * Marks the title control as untouched when it receives focus. 
+   * This is useful for resetting validation states or error messages when the user starts editing the title field.
+   */
+  onTitleFocus(): void {
+    this.titleControl().markAsUntouched();
+  }
 }

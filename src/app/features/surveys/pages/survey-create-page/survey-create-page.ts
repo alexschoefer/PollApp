@@ -1,13 +1,12 @@
-import { Component, output } from '@angular/core';
+import { Component, inject, output, signal } from '@angular/core';
 import { CreateSurvey } from '../../components/create-survey/create-survey';
 import { CreateQuestion } from '../../../questions/create-question/create-question';
+import { SurveyInsert, SurveyService } from '../../../../core/services/survey';
 import {
   FormArray,
   FormControl,
   FormGroup,
-  ReactiveFormsModule,
   Validators,
-  AbstractControl,
 } from '@angular/forms';
 
 @Component({
@@ -19,9 +18,16 @@ import {
 export class SurveyCreatePage {
 
   /**
+   * Injects the SurveyService to handle survey-related operations such as inserting a new survey into the database.
+   */
+  private readonly surveyService = inject(SurveyService);
+  isSubmittingSurvey = signal(false);
+  submitError = signal<string | null>(null);
+
+  /**
    * Indicates whether the overlay for publishing a survey is open or not.
    */
-  isOverlayPublishOpen: boolean = false;
+  isOverlayPublishOpen = signal(false);
 
   /**
    * Event emitted when the overlay for creating a survey is closed.
@@ -34,7 +40,10 @@ export class SurveyCreatePage {
    */
   surveyForm = new FormGroup({
     title: new FormControl('', {
-      validators: [Validators.required],
+      validators: [
+        Validators.required,
+        Validators.minLength(4),
+      ],
     }),
     description: new FormControl(''),
     end_date: new FormControl(''),
@@ -90,7 +99,7 @@ export class SurveyCreatePage {
   /**
    * Gets the array of answer options for a specific question in the survey form.
    * @param questionIndex 
-   * @returns 
+   * @returns
    */
   getAnswersArray(questionIndex: number) {
     return this.questionsArray.at(questionIndex).get('options') as FormArray;
@@ -101,7 +110,7 @@ export class SurveyCreatePage {
    * The answer option is initialized with a unique ID, an empty text field, and an order index represented by a letter (A, B, C, etc.).
    * The method ensures that no more than six answer options can be added to a question.
    * @param questionIndex 
-   * @returns 
+   * Completes after the database request has been handled.
    */
   addAnswer(questionIndex: number) {
     const answerCharacter = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -131,27 +140,51 @@ export class SurveyCreatePage {
     });
   }
 
-  submitSurvey() {
+  /**
+   * Submits the survey form.
+   * If the form is invalid, it marks all controls as touched to trigger validation messages.
+   * If the form is valid, it constructs a payload for the survey and sends it to the SurveyService for insertion into the database.
+   * Handles any errors that occur during submission and displays an appropriate error message.
+   * @returns
+   */
+  async submitSurvey() {
     if (this.surveyForm.invalid) {
       this.surveyForm.markAllAsTouched();
       return;
     }
-  
-    const surveyPayload = {
-      ...this.surveyForm.getRawValue(),
+
+    const formValue = this.surveyForm.getRawValue();
+    const surveyPayload: SurveyInsert = {
+      title: (formValue.title ?? '').trim(),
+      description: (formValue.description ?? '').trim() || null,
+      end_date: formValue.end_date || null,
       is_published: true,
+      category: formValue.category ?? '',
+      questions: formValue.questions,
     };
-  
-    console.log('Payload für Supabase:', surveyPayload);
-    this.openPublishOverlay();
+
+    this.isSubmittingSurvey.set(true);
+    this.submitError.set(null);
+
+    try {
+      const { error } = await this.surveyService.insertSurvey(surveyPayload);
+      if (error) throw error;
+
+      this.openPublishOverlay();
+    } catch (error) {
+      console.error('Could not publish survey:', error);
+      this.submitError.set('The survey could not be published. Please try again.');
+    } finally {
+      this.isSubmittingSurvey.set(false);
+    }
   }
 
   openPublishOverlay() {
-    this.isOverlayPublishOpen = true;
+    this.isOverlayPublishOpen.set(true);
   }
 
   closePublishOverlay() {
-    this.isOverlayPublishOpen = false;
+    this.isOverlayPublishOpen.set(false);
   }
 
   /**
@@ -189,7 +222,7 @@ export class SurveyCreatePage {
   /**
    * Gets the FormGroup for a specific question in the survey form based on the provided index.
    * @param questionIndex 
-   * @returns 
+   * @returns
    */
   getQuestionGroup(questionIndex: number): FormGroup {
     return this.questionsArray.at(questionIndex) as FormGroup;

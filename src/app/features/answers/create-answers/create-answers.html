@@ -5,13 +5,13 @@
             <span class="create-survey_answerIndex">
                 {{ getAnswerOptionLetter(i) }}.
             </span>
-
-            <input type="text" class="survey__input--medium-width survey__input-field" formControlName="text" />
-
+            <input type="text" class="survey__input--medium-width survey__input-field" formControlName="text"
+                (focus)="answer.get('text')?.markAsUntouched()" />
             <app-delete-button (delete)="onDeleteAnswerOption(i)"></app-delete-button>
         </div>
 
-        <p class="error_message">
+        <p class="error_message" [class.error_message--visible]="
+            answer.get('text')?.invalid && answer.get('text')?.touched">
             This field cannot be empty!
         </p>
     </div>

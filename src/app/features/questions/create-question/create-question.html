@@ -4,25 +4,24 @@
         <label class="create-question__label">{{ questionNumberIndex()! + 1 }}. Question</label>
         <app-delete-button></app-delete-button>
     </div>
-    <input
-        type="text"
-        class="survey__input--standard-width survey__input-field"
-        formControlName="text"
-    />
-    <p class="error-message" [class.error-message--visible]="isVisible">This field cannot be empty!</p>
+    <input type="text" class="survey__input--standard-width survey__input-field" formControlName="text"
+        (focus)="question().get('text')?.markAsUntouched()" />
+    <p class="error-message" [class.error-message--visible]="
+        question().get('text')?.invalid && question().get('text')?.touched
+        ">
+        This field cannot be empty!
+    </p>
 </section>
 <!-- Section Answers -->
 <section class="create-question__header" [formGroup]="question()">
     <div class="create-question__label_allow_multiple_answers">
         <label class="create-question__label">Answers</label>
         <label class="create-survey__checkbox">
-            <input type="checkbox" formControlName="allow_multiple"/>
+            <input type="checkbox" formControlName="allow_multiple" />
             Allow multiple answers.
         </label>
     </div>
-    <app-create-answers 
-        [questionNumberIndex]="questionNumberIndex()" 
-        [answers]="answers()"
+    <app-create-answers [questionNumberIndex]="questionNumberIndex()" [answers]="answers()"
         (addAnswer)="addAnswer.emit($event)"
         (deleteAnswerOption)="deleteAnswerOption.emit($event)"></app-create-answers>
 </section>

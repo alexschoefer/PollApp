@@ -48,14 +48,21 @@
                     </div>
                 </section>
             </form>
-            <button class="btn btn--primary btn--icon-check btn-publish" (click)="submitSurvey()">
-                Publish
+            @if (submitError()) {
+            <p class="create-survey__submit-error" role="alert">{{ submitError() }}</p>
+            }
+            <button
+                class="btn btn--primary btn--icon-check btn-publish"
+                [disabled]="isSubmittingSurvey()"
+                (click)="submitSurvey()"
+            >
+                {{ isSubmittingSurvey() ? 'Publishing…' : 'Publish' }}
             </button>
         </section>
     </main>
 </div>
 <!-- Overlay for publish process -->
-<section class="overlay-published" [class.overlay-published--open]="isOverlayPublishOpen">
+<section class="overlay-published" [class.overlay-published--open]="isOverlayPublishOpen()">
     <div class="overlay-published__content">
         <p class="overlay-published__message">Your survey is now published</p>
         <button class="overlay-published__btn-close" aria-label="Close" (click)="closePublishOverlay()">
