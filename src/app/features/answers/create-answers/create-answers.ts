@@ -11,7 +11,7 @@ import { FormArray, ReactiveFormsModule, AbstractControl, FormControl } from '@a
 
 
 export class CreateAnswers {
-  
+
   isVisible: boolean = false;
   questionNumberIndex = input<number>();
   answers = input<FormArray>();
@@ -30,7 +30,7 @@ export class CreateAnswers {
   }
 
   getNextAnswerOption() {
-    this.addAnswer.emit(this.questionNumberIndex()!);    
+    this.addAnswer.emit(this.questionNumberIndex()!);
   }
 
   /**
@@ -41,5 +41,6 @@ export class CreateAnswers {
     this.deleteAnswerOption.emit(index);
     this.answersOptionErrors.splice(index, 1);
   }
+
 
 }

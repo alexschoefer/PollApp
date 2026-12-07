@@ -34,7 +34,10 @@ export class SurveyCreatePage {
    */
   surveyForm = new FormGroup({
     title: new FormControl('', {
-      validators: [Validators.required],
+      validators: [
+        Validators.required,
+        Validators.minLength(4),
+      ],
     }),
     description: new FormControl(''),
     end_date: new FormControl(''),

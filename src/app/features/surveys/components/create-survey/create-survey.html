@@ -11,32 +11,36 @@
                 type="text"
                 class="survey__input--standard-width survey__input-field"
                 [formControl]="titleControl()"
+                (focus)="onTitleFocus()"
                 />
                 <app-delete-button></app-delete-button>
             </div>
-            <p class="error-message">Ups! This field cannot be empty!</p>
+            <p class="error-message" [class.error-message--visible]="titleControl().invalid && titleControl().touched">
+                @if (titleControl().hasError('required')) {
+                    Ups! This field cannot be empty!
+                  } @else if (titleControl().hasError('minlength')) {
+                    The title must be at least 4 characters long.
+                }
+            </p>
         </div>
 
         <div class="create-survey__input-field-container-row ">
             <div class="create-survey__input-field-container">
                 <label class="create-survey__label">Set end date (optional)</label>
                 <div class="create-survey__input-field">
-                    <input
-                        type="date"
-                        [min]="today"
-                        class="survey__input--small-width survey__input-field"
-                        [formControl]="endDateControl()"
-                    />
+                    <input type="date" [min]="today" class="survey__input--small-width survey__input-field"
+                        [formControl]="endDateControl()" />
                     <app-delete-button></app-delete-button>
                 </div>
             </div>
             <div>
-                <p class="error-message">Please choose one category!</p>
-                <app-drop-down
-                    label="Choose category"
-                    [categories]="categories"
-                    [control]="categoryControl()"
-                ></app-drop-down>
+                <app-drop-down label="Choose category" [categories]="categories"
+                    [control]="categoryControl()">
+                </app-drop-down>
+                <p class="error-message"
+                [class.error-message--visible]="categoryControl().invalid && categoryControl().touched">
+                Please choose one category!
+                </p>
             </div>
         </div>
     </div>
@@ -45,10 +49,8 @@
         <div class="create-survey__input-field-container">
             <label class="create-survey__label">Describing text (optional)</label>
             <div class="create-survey__input-field">
-                <textarea
-                class="survey__input--standard-width survey__input-field-textarea"
-                [formControl]="descriptionControl()"
-                >
+                <textarea class="survey__input--standard-width survey__input-field-textarea"
+                    [formControl]="descriptionControl()">
                 </textarea>
                 <app-delete-button></app-delete-button>
             </div>
