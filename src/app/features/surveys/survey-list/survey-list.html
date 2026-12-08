@@ -1,17 +1,15 @@
 <section class="landing-page__surveys-ending-cards">
-    <article class="card-standard">
-        <p class="card-standard__category">Team activities</p>
-        <h3 class="card-standard__title">Let’s Plan the Next Team Event Together</h3>
-        <span class="card-standard__badge">Ends in 1 Day</span>
-    </article>
-    <article class="card-standard">
-        <p class="card-standard__category">Team activities</p>
-        <h3 class="card-standard__title">Let’s Plan the Next Team Event Together</h3>
-        <span class="card-standard__badge">Ends in 1 Day</span>
-    </article>
-    <article class="card-standard">
-        <p class="card-standard__category">Team activities</p>
-        <h3 class="card-standard__title">Let’s Plan the Next Team Event Together</h3>
-        <span class="card-standard__badge">Ends in 1 Day</span>
-    </article>
-</section>
+    @for (survey of surveys(); track survey.id) {
+      <article class="card-standard">
+        <p class="card-standard__category">
+          {{ survey.category ?? 'Uncategorized' }}
+        </p>
+        <h3 class="card-standard__title">{{ survey.title }}</h3>
+        <span class="card-standard__badge">
+            {{ calculateRemainingDays(survey.end_date) }}
+          </span>
+      </article>
+    }@empty {
+        <span class="no-surveys">Huhu! There are no surveys to display!</span>
+    }
+  </section>
