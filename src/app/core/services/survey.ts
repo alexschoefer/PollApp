@@ -54,6 +54,23 @@ export class SurveyService {
         return (data ?? []) as SurveyListItem[];
     }
 
+    /** 
+     * Loads all published surveys for the Active/Past collection.
+     * */
+    async getPublishedSurveys(): Promise<SurveyListItem[]> {
+        const { data, error } = await this.supabase.client
+            .from('surveys')
+            .select('id, title, category, end_date')
+            .eq('is_published', true)
+            .order('end_date', { ascending: true, nullsFirst: false });
+
+        if (error) {
+            throw error;
+        }
+
+        return (data ?? []) as SurveyListItem[];
+    }
+
     private getTodayDate(): string {
         const today = new Date();
         const month = String(today.getMonth() + 1).padStart(2, '0');

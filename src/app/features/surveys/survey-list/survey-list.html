@@ -1,5 +1,5 @@
 <section class="landing-page__surveys-ending-cards">
-    @for (survey of surveys(); track survey.id) {
+    @for (survey of filteredSurveys(); track survey.id) {
       <article class="card-standard">
         <p class="card-standard__category">
           {{ survey.category ?? 'Uncategorized' }}
@@ -10,6 +10,6 @@
           </span>
       </article>
     }@empty {
-        <span class="no-surveys">Huhu! There are no surveys to display!</span>
+        <span class="no-surveys">Ups! There are no surveys to display!</span>
     }
   </section>
