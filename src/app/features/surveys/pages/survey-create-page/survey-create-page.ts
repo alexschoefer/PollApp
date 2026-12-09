@@ -1,7 +1,8 @@
 import { Component, inject, output, signal } from '@angular/core';
 import { CreateSurvey } from '../../components/create-survey/create-survey';
 import { CreateQuestion } from '../../../questions/create-question/create-question';
-import { SurveyInsert, SurveyService } from '../../../../core/services/survey';
+import { SurveyService } from '../../../../core/services/survey';
+import type { SurveyInsert } from '../../../../core/interfaces/survey.interface';
 import {
   FormArray,
   FormControl,

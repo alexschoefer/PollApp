@@ -36,6 +36,13 @@ export class LandingPage {
     document.body.setAttribute('data-theme', 'landing-page');
   }
 
+  /**
+   * Removes the 'data-theme' attribute from the body when the component is destroyed, cleaning up any theme settings applied during the component's lifecycle.
+   */
+  ngOnDestroy() {
+    document.body.removeAttribute('data-theme');
+  }
+
 
 
 

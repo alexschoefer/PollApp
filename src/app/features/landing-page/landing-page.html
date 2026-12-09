@@ -42,7 +42,7 @@
             <h2 class="landing-page__section-title">Your surveys</h2>
             <h3 class="landing-page__section-subtitle">Ending soon surveys</h3>
             <!-- SURVEYS -->
-            <app-survey-list></app-survey-list>
+            <app-survey-list filter="ending-soon"></app-survey-list>
         </section>
 
         <!-- ACTIVE / PAST SURVEYS COLLECTION -->
@@ -74,6 +74,10 @@
                 ></app-drop-down>
                 </div>
             </div>
+            <app-survey-list
+            [filter]="activeFilter"
+            [selectedCategory]="selectedCategory"
+          ></app-survey-list>
         </section>
     </main>
 </div>
