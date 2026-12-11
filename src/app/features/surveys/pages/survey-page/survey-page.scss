@@ -1,0 +1,19 @@
+@use '../../../../../styles/abstracts/mixins';
+
+.survey-page-header {
+    margin-bottom: 40px;
+
+    nav {
+        @include mixins.flex-space-btw;
+    }
+
+    img {
+        cursor: pointer;
+    }
+}
+
+.survey-page-main {
+    @include mixins.flex-space-btw;
+    gap: 30px;
+    align-items: stretch;
+}
