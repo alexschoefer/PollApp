@@ -1,9 +1,10 @@
 import { Component, inject, signal, input } from '@angular/core';
 import { SurveyService } from '../../../core/services/survey';
 import type { SurveyListItem } from '../../../core/interfaces/survey.interface';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-survey-list',
   styleUrl: './survey-list.scss',
   templateUrl: './survey-list.html',

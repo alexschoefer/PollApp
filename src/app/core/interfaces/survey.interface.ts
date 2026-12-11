@@ -35,5 +35,5 @@ export type SurveyInsert = Omit<Survey, 'id' | 'created_at'>;
  */
 export type SurveyListItem = Pick<
   Survey,
-  'id' | 'title' | 'category' | 'end_date'
+  'id' | 'title' | 'category' | 'end_date' | 'is_published' | 'created_at' | 'description' 
 >;

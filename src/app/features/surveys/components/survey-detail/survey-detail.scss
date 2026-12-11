@@ -1,0 +1,21 @@
+@use '../../../../../styles/abstracts/mixins';
+
+.survey-detail__header {
+    @include mixins.flex-column-space-btw;
+    gap: 20px;
+}
+
+.survey-detail__info {
+    @include mixins.flex-space-btw;
+    gap: 40px;
+}
+
+.survey-detail__title {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-h1);
+    color: var(--color-orange-primary);
+}
+
+.survey-detail__description {
+    padding: 20px 0;
+}

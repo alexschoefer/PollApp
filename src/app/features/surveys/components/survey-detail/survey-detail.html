@@ -1,0 +1,17 @@
+<section class="survey-detail">
+    <!-- Main informations about the survey -->
+    <article>
+        <span></span>
+        <div class="survey-detail__info">
+            <p>Ends on {{surveyDetailInformation()?.end_date | date:'dd.MM.yyyy'}}</p>
+            <p>Category: {{surveyDetailInformation()?.category}}</p>
+        </div>
+        <h2 class="survey-detail__title"> {{surveyDetailInformation()?.title}}</h2>
+        <p class="survey-detail__description"> {{surveyDetailInformation()?.description}}</p>
+    </article>
+    <!-- Questions & Anwers of the survey -->
+    <article>
+
+    </article>
+
+</section>

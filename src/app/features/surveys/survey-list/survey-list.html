@@ -1,6 +1,7 @@
 <section class="landing-page__surveys-ending-cards">
     @for (survey of filteredSurveys(); track survey.id) {
-      <article class="card-standard">
+      <article class="card-standard"
+        [routerLink]="['/survey', survey.id]">
         <p class="card-standard__category">
           {{ survey.category ?? 'Uncategorized' }}
         </p>
