@@ -7,15 +7,39 @@
 
 .survey-detail__info {
     @include mixins.flex-space-btw;
-    gap: 40px;
+    margin-top: 20px;
+    gap: 8px;
+
+    p {
+        font-family: var(--font-family-text);
+        font-size: var(--font-size-text-regular);
+        font-weight: var(--font-weight-medium);
+        color: var(--color-purple-dark);
+    }
 }
 
 .survey-detail__title {
     font-family: var(--font-family-heading);
     font-size: var(--font-size-h1);
+    font-weight: var(--font-weight-regular);
     color: var(--color-orange-primary);
+
 }
 
 .survey-detail__description {
     padding: 20px 0;
+    font-family: var(--font-family-text);
+    font-size: var(--font-size-text-regular);
+    font-weight: var(--font-weight-medium);
 }
+
+.survey-detail__survey_status_badge {
+    width: 100%;
+    max-width: 100px;
+    font-weight: var(--font-weight-semibold);
+    font-family: var(--font-family-text);;
+    color: var(--color-purple-dark);
+    padding: 3px 12px 3px 8px;
+}
+
+

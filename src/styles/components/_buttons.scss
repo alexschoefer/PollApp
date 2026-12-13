@@ -113,7 +113,6 @@
 .btn-add {
     font-family: var(--font-family-button);
     font-size: var(--font-size-button);
-    color: white;
     @include mixins.flex-center;
     gap: 8px;
     border-radius: 8px;
@@ -158,3 +157,18 @@
         width: 18px;
     }
 }
+
+.btn-complete {
+    font-family: var(--font-family-button);
+    font-size: var(--font-size-button);
+    font-weight: var(--font-weight-bold);
+    @include mixins.flex-center;
+    gap: 8px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    padding: 10px 16px;
+    background-color: var(--color-orange-quaternary);
+    color: var(--color-purple-dark);
+}
+
