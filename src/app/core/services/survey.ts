@@ -5,6 +5,7 @@ import {
     SurveyListItem,
 } from '../interfaces/survey.interface';
 import { RealtimeChannel } from '@supabase/supabase-js';
+import type { Survey } from '../interfaces/survey.interface';
 
 /**
  * SurveyService provides methods to interact with the surveys stored in the database.
@@ -22,15 +23,8 @@ import { RealtimeChannel } from '@supabase/supabase-js';
  */
 export class SurveyService {
     private readonly supabase = inject(SupabaseService);
-    /**
-     * A signal that holds an array of SurveyListItem objects representing the list of surveys.
-     */
-    surveys = signal<SurveyListItem[]>([]);
 
-    /**
-     * A signal that holds a single SurveyListItem object or null, representing the details of a single survey.
-     */
-    singleSurvey = signal<SurveyListItem | null>(null);
+    singleSurvey = signal<Survey | null>(null);
 
     /**
      * A RealtimeChannel object or null, used for real-time updates related to surveys.
@@ -105,21 +99,18 @@ export class SurveyService {
      * @param surveyId 
      * @returns 
      */
-    async getSingleSurveyInformation(surveyId: string): Promise<SurveyListItem> {
-        try {
-            let surveyDetailInformation = await this.supabase.client
-                .from('surveys')
-                .select('*')
-                .eq('id', surveyId)
-                .single();
-            if (surveyDetailInformation.error) {
-                throw surveyDetailInformation.error;
-            }
-            this.singleSurvey.set(surveyDetailInformation.data as SurveyListItem);
-            return surveyDetailInformation.data as SurveyListItem;
-        } catch (error) {
-            console.error('Error fetching survey information:', error);
-            throw error;
-        }
-    }
+
+    async getSingleSurveyInformation(surveyId: string): Promise<Survey> {
+        const { data, error } = await this.supabase.client
+          .from('surveys')
+          .select('*')
+          .eq('id', surveyId)
+          .single();
+      
+        if (error) throw error;
+      
+        const survey = data as Survey;
+        this.singleSurvey.set(survey);
+        return survey;
+      }
 }

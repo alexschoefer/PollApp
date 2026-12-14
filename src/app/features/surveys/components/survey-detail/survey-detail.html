@@ -11,7 +11,9 @@
     </article>
     <!-- Questions & Anwers of the survey -->
     <article>
-
+        @for (question of surveyDetailInformation()?.questions ?? []; track question.id) {
+            <app-survey-question-item [question]="question" />
+          }
     </article>
 
 </section>

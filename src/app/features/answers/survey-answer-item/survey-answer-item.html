@@ -1,0 +1,9 @@
+<section class="answer-item">
+    <ul class="answer-item__list">
+        <li class="answer-item__element">
+            <span class="checkbox-answer" [class.checkbox--checked]="isChecked()"></span>
+            <span class="answer-item__index">{{ option().order_index }}.</span>
+            <span class="answer-item__text">{{ option().text }}</span>
+        </li>
+    </ul>
+</section>

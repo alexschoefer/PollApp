@@ -1,0 +1,34 @@
+@use '../../../../styles/abstracts/mixins';
+
+.answer-item {
+
+    &__index {
+        margin: 0 8px;
+        font-weight: 800;
+    }
+
+    &__list {
+        @include mixins.reset-li;
+    }
+
+    &__element {
+        cursor: pointer;
+        margin: 18px 0;
+        padding: 6px 8px;
+        @include mixins.flex-space-btw;
+        justify-content: flex-start;
+
+        &:hover {
+            background-color: var(--color-orange-tertiary);
+        }
+    }
+
+
+}
+
+.answer-item__element.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+    background-color: transparent;
+}

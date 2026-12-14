@@ -1,0 +1,17 @@
+@use '../../../../styles/abstracts/mixins';
+
+.survey-question-item {
+
+    &__header {
+        font-family: var(--font-family-text);
+        font-size: var(--font-size-text-medium);
+        font-weight: var(--font-weight-bold);
+        color: var(--color-purple-dark);
+    }
+
+    &__multipleChoice {
+        font-family: var(--font-family-text);
+        font-size: var(--font-size-text-small);
+        font-weight: var(--font-weight-regular);
+    }
+} 
