@@ -4,10 +4,13 @@
             <img src="assets/images/logos/logo_dark.png" alt="PollApp Logo dark">
         </nav>
     </header>
+    <app-dialog>
+        <app-survey-create-page></app-survey-create-page>
+    </app-dialog>
     <main class="survey-page-main">
-        <section class="survey-page__content">
+        <section class="survey-page__content card-survey-details">
             <app-survey-detail></app-survey-detail>
-            <button>
+            <button class="btn btn-complete">
                 Complete Survey
             </button>
         </section>

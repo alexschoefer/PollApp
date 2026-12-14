@@ -1,7 +1,7 @@
 <section class="survey-detail">
     <!-- Main informations about the survey -->
     <article>
-        <span></span>
+        <p class="survey-detail__survey_status_badge badge">Published</p>
         <div class="survey-detail__info">
             <p>Ends on {{surveyDetailInformation()?.end_date | date:'dd.MM.yyyy'}}</p>
             <p>Category: {{surveyDetailInformation()?.category}}</p>
@@ -11,7 +11,9 @@
     </article>
     <!-- Questions & Anwers of the survey -->
     <article>
-
+        @for (question of surveyDetailInformation()?.questions ?? []; track question.id) {
+            <app-survey-question-item [question]="question" />
+          }
     </article>
 
 </section>

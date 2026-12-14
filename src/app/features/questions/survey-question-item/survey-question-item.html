@@ -1,0 +1,15 @@
+<article>
+    <h2 class="survey-question-item__header"> {{ question().order_index }}. {{ question().text }}</h2>
+    @if(checkIfMultipleAnswersAllowed()) {
+    <p class="survey-question-item__multipleChoice">Multiple answers are possible</p>
+    }
+    <div>
+        @for(answer of  question().options; track answer.id) {
+            <app-survey-answer-item
+                [option]="answer"
+                [questionId]="question().id">                
+            </app-survey-answer-item>   
+        }
+
+    </div>
+</article>

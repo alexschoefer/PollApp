@@ -82,3 +82,7 @@
         height: 0;
     }
 }
+
+@mixin reset-li {
+    list-style-type: none;
+  }

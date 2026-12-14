@@ -2,9 +2,11 @@ import { Component, input, output, inject } from '@angular/core';
 import { SurveyService } from '../../../../core/services/survey';
 import { ActivatedRoute } from '@angular/router';
 import { DatePipe } from '@angular/common';
+import { SurveyQuestionItem } from '../../../questions/survey-question-item/survey-question-item';
+import { SurveyQuestion } from '../../../../core/interfaces/question.interface';
 
 @Component({
-  imports: [DatePipe],
+  imports: [DatePipe, SurveyQuestionItem],
   selector: 'app-survey-detail',
   styleUrl: './survey-detail.scss',
   templateUrl: './survey-detail.html',
@@ -13,6 +15,7 @@ export class SurveyDetail {
 
   // Inject the SurveyService
   surveyService = inject(SurveyService);
+
 
   // Inject the ActivatedRoute to access route parameters
   private route = inject(ActivatedRoute);
