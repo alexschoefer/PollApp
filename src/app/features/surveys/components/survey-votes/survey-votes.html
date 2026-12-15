@@ -1,0 +1,12 @@
+<section>
+    @if(question()){
+        <h2>{{question()!.order_index}}. {{question()!.text}}</h2>
+    }
+
+    @for(option of option(); track option.id){
+        <div>
+            <p>{{option.order_index}}</p>
+        </div>
+    }
+
+</section>
