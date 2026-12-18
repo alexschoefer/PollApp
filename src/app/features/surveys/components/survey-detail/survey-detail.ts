@@ -16,6 +16,14 @@ export class SurveyDetail {
   // Inject the SurveyService
   surveyService = inject(SurveyService);
 
+  /**
+   * An output event that emits when the selection of options for a survey question changes. 
+   * It provides the question ID and the selected option IDs.
+   */
+  selectionChanged = output<{
+    question_id: string;
+    option_ids: string[];
+  }>();
 
   // Inject the ActivatedRoute to access route parameters
   private route = inject(ActivatedRoute);
@@ -39,5 +47,7 @@ export class SurveyDetail {
       this.surveyService.getSingleSurveyInformation(currentSurveyId)
     }
   }
+
+
 
 }

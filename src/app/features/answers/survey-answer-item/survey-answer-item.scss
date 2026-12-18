@@ -42,3 +42,8 @@
     pointer-events: none;
     background-color: transparent;
 }
+
+.checkbox-answer--checked {
+    background-image: url('/assets/images/icons/check_icon_vote.svg');
+    background-size: 30px;
+}

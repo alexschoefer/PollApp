@@ -10,14 +10,14 @@
     <main class="survey-page-main">
         <!-- Left: Survey Details -->
         <section class="survey-page__content card-survey-details">
-            <app-survey-detail></app-survey-detail>
-            <button class="btn btn-complete">
+            <app-survey-detail (selectionChanged)="updateCurrentVotes($event)" />
+            <button class="btn btn-complete" (click)="logVotePayload()">
                 Complete Survey
-            </button>
+              </button>
         </section>
 
         <!-- Right: Vote results -->
-         <section class="survey-page__votes">
+        <section class="survey-page__votes">
             <h2>Survey results <span>live</span></h2>
             <div class="survey-page__votes__content">
                 <div class="survey-page__votes__content__placeholder">
@@ -25,6 +25,6 @@
                     <p>There are no answers yet.</p>
                 </div>
             </div>
-         </section>
+        </section>
     </main>
 </div>

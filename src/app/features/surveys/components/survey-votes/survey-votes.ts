@@ -2,6 +2,8 @@ import { Component, input } from '@angular/core';
 import { Vote } from '../../../../core/interfaces/vote.interface';
 import { SurveyQuestion } from '../../../../core/interfaces/question.interface';
 import { SurveyAnswer } from '../../../../core/interfaces/answer.interface';
+import { PercentagePipe } from '../../../../shared/pipes/percentage-pipes';
+import { VoteService } from '../../../../core/services/vote.service';
 
 
 @Component({
@@ -36,5 +38,9 @@ export class SurveyVotes {
    * The current votes state, which is an array of strings representing the current votes for the selected answer option.
    */
   currentVotes = input<string[]>([]);
+
+  ngOninit() {
+    
+  }
 
 }

@@ -4,12 +4,12 @@
     <p class="survey-question-item__multipleChoice">Multiple answers are possible</p>
     }
     <div>
-        @for(answer of  question().options; track answer.id) {
+        @for (answer of question().options; track answer.id) {
             <app-survey-answer-item
-                [option]="answer"
-                [questionId]="question().id">                
-            </app-survey-answer-item>   
-        }
-
+              [option]="answer"
+              [isChecked]="selectedOptionIds().includes(answer.id)"
+              (optionSelected)="toggleOption($event)"
+            />
+          }
     </div>
 </article>
