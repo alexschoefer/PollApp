@@ -1,4 +1,4 @@
-import { Component, inject, input, output } from '@angular/core';
+import { Component, inject, input, output, signal } from '@angular/core';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { SurveyQuestion } from '../../../core/interfaces/question.interface';
 import { SurveyAnswerItem } from '../../answers/survey-answer-item/survey-answer-item';
@@ -13,6 +13,13 @@ import { SurveyAnswerItem } from '../../answers/survey-answer-item/survey-answer
 export class SurveyQuestionItem {
   question = input.required<SurveyQuestion>();
 
+  selectionChanged = output<{
+    question_id: string;
+    option_ids: string[];
+  }>();
+
+  selectedOptionIds = signal<string[]>([]);
+
   /**
    * Checks if the question allows multiple answers.
    * @returns boolean - Returns true if the question allows multiple answers, false otherwise.
@@ -22,5 +29,25 @@ export class SurveyQuestionItem {
   }
 
 
+  toggleOption(optionId: string): void {
+    const currentIds = this.selectedOptionIds();
+    let nextIds: string[];
 
+    if (this.question().allow_multiple) {
+      nextIds = currentIds.includes(optionId)
+        ? currentIds.filter((id) => id !== optionId)
+        : [...currentIds, optionId];
+    } else {
+      nextIds = [optionId];
+    }
+
+    this.selectedOptionIds.set(nextIds);
+
+    this.selectionChanged.emit({
+      question_id: this.question().id,
+      option_ids: nextIds,
+    });
+  }
 }
+
+

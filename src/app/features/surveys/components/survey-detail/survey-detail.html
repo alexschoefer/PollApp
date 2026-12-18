@@ -12,7 +12,10 @@
     <!-- Questions & Anwers of the survey -->
     <article>
         @for (question of surveyDetailInformation()?.questions ?? []; track question.id) {
-            <app-survey-question-item [question]="question" />
+            <app-survey-question-item
+              [question]="question"
+              (selectionChanged)="selectionChanged.emit($event)"
+            />
           }
     </article>
 

@@ -4,11 +4,21 @@
 
     &__index {
         margin: 0 8px;
-        font-weight: 800;
+        font-weight: var(--font-weight-bold);
+        font-size: var(font-size-text-medium);
+        font-family: var(--font-family-text);
+        color: var(--color-purple-dark);
     }
 
     &__list {
         @include mixins.reset-li;
+    }
+
+    &__text {
+        font-weight: var(--font-weight-regular);
+        font-size: var(font-size-text-medium);
+        font-family: var(--font-family-text);
+        color: var(--color-purple-dark);
     }
 
     &__element {
@@ -31,4 +41,9 @@
     cursor: not-allowed;
     pointer-events: none;
     background-color: transparent;
+}
+
+.checkbox-answer--checked {
+    background-image: url('/assets/images/icons/check_icon_vote.svg');
+    background-size: 30px;
 }

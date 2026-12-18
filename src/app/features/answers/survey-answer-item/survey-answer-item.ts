@@ -10,6 +10,6 @@ import { SurveyAnswer } from '../../../core/interfaces/answer.interface';
 export class SurveyAnswerItem {
   option = input.required<SurveyAnswer>();
   isChecked = input<boolean>(false);
-  checkIfAnswerIsClick = output<() => void>();
-  questionId = input.required<string>();
+  optionSelected = output<string>();
+  //questionId = input.required<string>();
 }
