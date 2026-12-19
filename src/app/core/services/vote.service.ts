@@ -49,8 +49,6 @@ export class VoteService {
         return this.supabase.client
           .from('responses')
           .insert(vote)
-          .select('id')
-          .single();
       }
 
 }

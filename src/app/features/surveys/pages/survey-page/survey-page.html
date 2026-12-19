@@ -11,9 +11,13 @@
         <!-- Left: Survey Details -->
         <section class="survey-page__content card-survey-details">
             <app-survey-detail (selectionChanged)="updateCurrentVotes($event)" />
-            <button class="btn btn-complete" (click)="logVotePayload()">
-                Complete Survey
-              </button>
+            <button
+            class="btn btn-complete"
+            [disabled]="isSubmitting()"
+            (click)="completeSurvey()"
+          >
+            Complete Survey
+          </button>
         </section>
 
         <!-- Right: Vote results -->
