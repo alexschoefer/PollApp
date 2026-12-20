@@ -1,12 +1,23 @@
-<section>
-    @if(question()){
-        <h2>{{question()!.order_index}}. {{question()!.text}}</h2>
-    }
-
-    @for(option of option(); track option.id){
-        <div>
-            <p>{{option.order_index}}</p>
+<section class="survey-votes-results">
+    <h2>{{ question().order_index }}. {{ question().text }}</h2>
+  
+    @let totalVotes = countResponsesForQuestion();
+  
+    @for (option of option(); track option.id) {
+      @let optionVotes = countVotesForOption(option.id);
+  
+      <div class="survey-votes-results__option">
+        <p>{{ option.order_index }}</p>
+        <div class="survey-votes-results__bar">
+          <div class="survey-votes-results__track">
+            <div
+              class="survey-votes-results__fill"
+              [style.width.%]="getPercentageForOption(option.id)"
+            ></div>
+          </div>
+  
+          <span class="survey-votes-results__percentage">{{ optionVotes | percentage: totalVotes }}</span>
         </div>
+      </div>
     }
-
-</section>
+  </section>

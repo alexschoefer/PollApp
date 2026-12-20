@@ -1,0 +1,68 @@
+.survey-votes-results {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    h2 {
+        font-family: var(--font-family-heading);
+        font-size: var(--font-size-text-small);
+        font-weight: var(--font-weight-extrabold);
+        color: var(--color-purple-dark);
+        text-align: left;
+        line-height: 1.25;
+        margin: 0 0 4px;
+    }
+
+    &__option {
+        display: grid;
+        grid-template-columns: 14px minmax(0, 1fr);
+        align-items: center;
+        gap: 8px;
+    }
+
+    p {
+        width: auto;
+        margin: 0;
+        font-family: var(--font-family-text);
+        font-size: 10px;
+        font-weight: var(--font-weight-bold);
+        color: var(--color-purple-dark);
+    }
+}
+
+.survey-votes-results__bar {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 6px;
+}
+
+.survey-votes-results__track {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: #ededed;
+}
+
+.survey-votes-results__fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    max-width: 100%;
+    background-color: var(--color-orange-primary);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.survey-votes-results__percentage {
+    flex: 0 0 28px;
+    color: var(--color-orange-primary);
+    font-family: var(--font-family-text);
+    font-size: 10px;
+    line-height: 1;
+    text-align: right;
+}

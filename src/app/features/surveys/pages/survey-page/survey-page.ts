@@ -8,9 +8,12 @@ import { SurveyAnswer } from '../../../../core/interfaces/answer.interface';
 import { ActivatedRoute } from '@angular/router';
 import { submit } from '@angular/forms/signals';
 import { VoteService } from '../../../../core/services/vote.service';
+import { SurveyService } from '../../../../core/services/survey';
+import { SurveyVotes } from '../../components/survey-votes/survey-votes';
+
 
 @Component({
-  imports: [SurveyDetail, Dialog, SurveyCreatePage],
+  imports: [SurveyDetail, SurveyVotes, Dialog, SurveyCreatePage],
   selector: 'app-survey-page',
   styleUrl: './survey-page.scss',
   templateUrl: './survey-page.html',
@@ -24,9 +27,17 @@ export class SurveyPage {
   private readonly route = inject(ActivatedRoute);
 
   /**
+   * The SurveyService is injected to manage survey-related data and operations, such as retrieving survey details and handling survey state within the application.
+   */
+  private readonly surveyService = inject(SurveyService);
+
+  /**
    * The VoteService is injected to handle the submission of votes and to manage the state of votes within the application.
    */
   private readonly voteService = inject(VoteService);
+
+  survey = this.surveyService.singleSurvey;
+  votes = this.voteService.votes;
 
   /**
    * A reactive signal that indicates whether the survey submission is currently in progress.
@@ -38,6 +49,19 @@ export class SurveyPage {
    * It is initialized as an empty object and will be updated as users make selections.
    */
   currentVotes = signal<Record<string, string[]>>({});
+
+  async ngOnInit(): Promise<void> {
+    const idParam = this.route.snapshot.paramMap.get('id');
+    const surveyId = Number(idParam);
+
+    if (!idParam || !Number.isInteger(surveyId)) return;
+
+    try {
+      await this.voteService.loadSurveyVotes(surveyId);
+    } catch (error) {
+      console.error('Could not load survey votes:', error);
+    }
+  }
 
   /**
    * Helpfunction to update the current votes based on user selections.
@@ -91,9 +115,12 @@ export class SurveyPage {
 
     try {
       await this.persistVote(vote);
-      console.log('Vote saved successfully');
+
+      await this.voteService.loadSurveyVotes(vote.survey_id);
+
+      console.log('Gespeicherte Stimmen:', this.voteService.votes());
     } catch (error) {
-      console.error('Could not save vote:', error);
+      console.error('Could not save or reload votes:', error);
     } finally {
       this.isSubmitting.set(false);
     }
@@ -137,4 +164,17 @@ export class SurveyPage {
     }
   }
 
+  /**
+   * Check if there are any votes available in the VoteService.
+   * @returns A boolean indicating whether there are any votes available in the VoteService.
+   */
+  checkIfVotesAvailable(): boolean {
+    return this.voteService.votes().length > 0;
+  }
+
+  checkIfLocalVotesAvailable(): boolean {
+    return Object.values(this.currentVotes()).some(
+      (optionIds) => optionIds.length > 0,
+    );
+  }
 }

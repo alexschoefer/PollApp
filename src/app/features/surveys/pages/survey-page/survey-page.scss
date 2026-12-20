@@ -32,8 +32,9 @@
 
     h2 {
         font-family: var(--font-family-heading);
-        font-size: var(--font-size-text-large);
+        font-size: var(--font-size-text-regular);
         text-align: center;
+        margin: 0;
     }
 
     span {
@@ -54,3 +55,10 @@
         color: var(--color-purple-dark);
     }
 }
+
+.survey-page__votes__content {
+    @include mixins.flex-column-space-btw;
+    justify-content: flex-start;
+    height: 100%;
+    gap: 32px;
+  }

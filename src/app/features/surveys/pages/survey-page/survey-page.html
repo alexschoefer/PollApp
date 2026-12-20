@@ -24,10 +24,23 @@
         <section class="survey-page__votes">
             <h2>Survey results <span>live</span></h2>
             <div class="survey-page__votes__content">
-                <div class="survey-page__votes__content__placeholder">
-                    <p>Results will be shown here after participants complete the survey.</p>
-                    <p>There are no answers yet.</p>
-                </div>
+                @if (survey(); as loadedSurvey) {
+                    @if (!checkIfVotesAvailable() && !checkIfLocalVotesAvailable()) {
+                      <div class="survey-page__votes__content__placeholder">
+                        <p>Results will be shown here after participants complete the survey.</p>
+                        <p>There are no answers yet.</p>
+                      </div>
+                    } @else {
+                      @for (question of loadedSurvey.questions; track question.id) {
+                        <app-survey-votes
+                          [question]="question"
+                          [option]="question.options"
+                          [votes]="votes()"
+                          [currentVotes]="currentVotes()[question.id] ?? []"
+                        />
+                      }
+                    }
+                  }
             </div>
         </section>
     </main>

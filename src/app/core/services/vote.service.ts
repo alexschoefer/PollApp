@@ -47,8 +47,22 @@ export class VoteService {
      */
     submitVote(vote: Vote) {
         return this.supabase.client
-          .from('responses')
-          .insert(vote)
-      }
+            .from('responses')
+            .insert(vote)
+    }
 
+    /**
+     * Loads the votes for a specific survey from the backend and updates the reactive votes signal.
+     * @param surveyId 
+     */
+    async loadSurveyVotes(surveyId: number): Promise<void> {
+        const { data, error } = await this.supabase.client
+          .from('responses')
+          .select('survey_id, answers')
+          .eq('survey_id', surveyId);
+      
+        if (error) throw error;
+      
+        this.votes.set((data ?? []) as Vote[]);
+      }
 }
