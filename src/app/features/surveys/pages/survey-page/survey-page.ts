@@ -50,6 +50,17 @@ export class SurveyPage {
    */
   currentVotes = signal<Record<string, string[]>>({});
 
+  /**
+   * A reactive signal that indicates whether the user has already voted in the survey.
+   */
+  hasUserAlreadyVote = signal(false);
+
+
+  /**
+   * Lifecycle hook that is called after the component has been initialized.
+   * It retrieves the survey ID from the route parameters and loads the corresponding survey votes using the VoteService.
+   * @returns A boolean indicating whether the survey submission is currently in progress.
+   */
   async ngOnInit(): Promise<void> {
     const idParam = this.route.snapshot.paramMap.get('id');
     const surveyId = Number(idParam);
@@ -61,6 +72,9 @@ export class SurveyPage {
     } catch (error) {
       console.error('Could not load survey votes:', error);
     }
+    this.hasUserAlreadyVote.set(
+      localStorage.getItem(`survey_${surveyId}_user_voted`) === 'true',
+    );
   }
 
   /**
@@ -75,8 +89,6 @@ export class SurveyPage {
       ...current,
       [selection.question_id]: selection.option_ids,
     }));
-
-    console.log('Vorläufige Auswahl:', this.currentVotes());
   }
 
   /**
@@ -98,11 +110,11 @@ export class SurveyPage {
   }
 
   /**
-   * Submits the current survey votes to the backend.
-   * @returns A boolean indicating whether the survey submission is currently in progress.
+   * 
+   * @returns 
    */
   async completeSurvey(): Promise<void> {
-    if (this.isSubmitting()) return;
+    if (this.isSubmitting() || this.hasUserAlreadyVote()) return;
 
     const vote = this.createVotePayload();
 
@@ -116,9 +128,10 @@ export class SurveyPage {
     try {
       await this.persistVote(vote);
 
-      await this.voteService.loadSurveyVotes(vote.survey_id);
+      this.saveCurrentUserToLocalStorage();
+      this.hasUserAlreadyVote.set(true);
 
-      console.log('Gespeicherte Stimmen:', this.voteService.votes());
+      await this.voteService.loadSurveyVotes(vote.survey_id);
     } catch (error) {
       console.error('Could not save or reload votes:', error);
     } finally {
@@ -172,9 +185,19 @@ export class SurveyPage {
     return this.voteService.votes().length > 0;
   }
 
+  /**
+   * Check if there are any local votes available in the currentVotes signal.
+   * @returns A boolean indicating whether there are any local votes available in the currentVotes signal.
+   */
   checkIfLocalVotesAvailable(): boolean {
     return Object.values(this.currentVotes()).some(
       (optionIds) => optionIds.length > 0,
     );
+  }
+
+  saveCurrentUserToLocalStorage(): void {
+    const surveyId = this.route.snapshot.paramMap.get('id');
+    if (!surveyId) return;
+    localStorage.setItem(`survey_${surveyId}_user_voted`, 'true');
   }
 }

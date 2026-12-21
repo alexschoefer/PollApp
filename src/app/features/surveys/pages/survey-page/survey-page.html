@@ -11,13 +11,9 @@
         <!-- Left: Survey Details -->
         <section class="survey-page__content card-survey-details">
             <app-survey-detail (selectionChanged)="updateCurrentVotes($event)" />
-            <button
-            class="btn btn-complete"
-            [disabled]="isSubmitting()"
-            (click)="completeSurvey()"
-          >
-            Complete Survey
-          </button>
+            <button class="btn btn-complete" [disabled]="isSubmitting()" (click)="completeSurvey()">
+                Complete Survey
+            </button>
         </section>
 
         <!-- Right: Vote results -->
@@ -25,22 +21,22 @@
             <h2>Survey results <span>live</span></h2>
             <div class="survey-page__votes__content">
                 @if (survey(); as loadedSurvey) {
-                    @if (!checkIfVotesAvailable() && !checkIfLocalVotesAvailable()) {
-                      <div class="survey-page__votes__content__placeholder">
-                        <p>Results will be shown here after participants complete the survey.</p>
-                        <p>There are no answers yet.</p>
-                      </div>
-                    } @else {
-                      @for (question of loadedSurvey.questions; track question.id) {
-                        <app-survey-votes
-                          [question]="question"
-                          [option]="question.options"
-                          [votes]="votes()"
-                          [currentVotes]="currentVotes()[question.id] ?? []"
-                        />
-                      }
-                    }
-                  }
+                @if (!checkIfVotesAvailable() && !checkIfLocalVotesAvailable()) {
+                <div class="survey-page__votes__content__placeholder">
+                    <p>Results will be shown here after participants complete the survey.</p>
+                    <p>There are no answers yet.</p>
+                </div>
+                }
+                @if(checkIfVotesAvailable() || checkIfLocalVotesAvailable()) {
+                @for (question of loadedSurvey.questions; track question.id) {
+                <app-survey-votes [question]="question" [option]="question.options" [votes]="votes()"
+                    [currentVotes]="currentVotes()[question.id] ?? []" />
+                }
+                }
+                }
+                @if (hasUserAlreadyVote()) {
+                <p class="survey-page__votes__already-voted">You have already voted in this survey.</p>
+                }
             </div>
         </section>
     </main>
