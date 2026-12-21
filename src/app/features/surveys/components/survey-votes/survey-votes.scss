@@ -5,7 +5,7 @@
 
     h2 {
         font-family: var(--font-family-heading);
-        font-size: var(--font-size-text-small);
+        font-size: var(--font-size-text-medium);
         font-weight: var(--font-weight-extrabold);
         color: var(--color-purple-dark);
         text-align: left;
@@ -24,7 +24,7 @@
         width: auto;
         margin: 0;
         font-family: var(--font-family-text);
-        font-size: 10px;
+        font-size: var(--font-size-text-regular);
         font-weight: var(--font-weight-bold);
         color: var(--color-purple-dark);
     }
@@ -62,7 +62,7 @@
     flex: 0 0 28px;
     color: var(--color-orange-primary);
     font-family: var(--font-family-text);
-    font-size: 10px;
+    font-size: var(--font-size-text-regular);
     line-height: 1;
     text-align: right;
 }
