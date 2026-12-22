@@ -170,5 +170,9 @@
     padding: 10px 16px;
     background-color: var(--color-orange-quaternary);
     color: var(--color-purple-dark);
-}
 
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}

@@ -8,6 +8,7 @@
             <app-survey-answer-item
               [option]="answer"
               [isChecked]="selectedOptionIds().includes(answer.id)"
+              [isDisabled]="hasUserAlreadyVoted()"
               (optionSelected)="toggleOption($event)"
             />
           }

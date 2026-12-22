@@ -39,6 +39,8 @@ export class SurveyPage {
   survey = this.surveyService.singleSurvey;
   votes = this.voteService.votes;
 
+  isSurveyPast: boolean = false;
+
   /**
    * A reactive signal that indicates whether the survey submission is currently in progress.
    */
@@ -67,14 +69,16 @@ export class SurveyPage {
 
     if (!idParam || !Number.isInteger(surveyId)) return;
 
+    this.hasUserAlreadyVote.set(
+      localStorage.getItem(`survey_${surveyId}_user_voted`) === 'true',
+    );
+
     try {
       await this.voteService.loadSurveyVotes(surveyId);
     } catch (error) {
       console.error('Could not load survey votes:', error);
     }
-    this.hasUserAlreadyVote.set(
-      localStorage.getItem(`survey_${surveyId}_user_voted`) === 'true',
-    );
+
   }
 
   /**
@@ -130,7 +134,7 @@ export class SurveyPage {
 
       this.saveCurrentUserToLocalStorage();
       this.hasUserAlreadyVote.set(true);
-
+      this.currentVotes.set({});
       await this.voteService.loadSurveyVotes(vote.survey_id);
     } catch (error) {
       console.error('Could not save or reload votes:', error);
@@ -200,4 +204,10 @@ export class SurveyPage {
     if (!surveyId) return;
     localStorage.setItem(`survey_${surveyId}_user_voted`, 'true');
   }
+
+  checkIfSurveyAlreadyPast() {
+  
+  }
+
+
 }
