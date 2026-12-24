@@ -64,7 +64,9 @@
 }
 
 .survey-page__votes__already-voted {
-    font-family: var(--font-text-semibold);
+    font-family: var(--font-family-text);
     font-size: var(--font-size-text-medium);
+    font-weight: var(--font-weight-bold);
     text-align: center;
+    margin-top: 30px;
 }
