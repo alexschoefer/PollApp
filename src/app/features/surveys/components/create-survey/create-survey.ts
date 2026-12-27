@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { DropDown } from '../../../../shared/components/drop-down/drop-down';
 import { ReactiveFormsModule } from '@angular/forms';
 import { SURVEY_CATEGORIES } from '../../../../shared/constants/survey-categories';
@@ -18,6 +18,12 @@ export class CreateSurvey {
   categoryControl = input.required<FormControl<string | null>>();
   descriptionControl = input.required<FormControl<string | null>>();
   endDateControl = input.required<FormControl<string | null>>();
+
+  onClearSurveyTitle = output<void>();
+
+  onClearSurveyEndDate = output<void>();
+
+  onClearSurveyDescription = output<void>();
 
   /**
    * Marks the title control as untouched when it receives focus. 

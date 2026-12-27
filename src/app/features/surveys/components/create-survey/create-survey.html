@@ -13,7 +13,7 @@
                 [formControl]="titleControl()"
                 (focus)="onTitleFocus()"
                 />
-                <app-delete-button></app-delete-button>
+                <app-delete-button (delete)="onClearSurveyTitle.emit()"></app-delete-button>
             </div>
             <p class="error-message" [class.error-message--visible]="titleControl().invalid && titleControl().touched">
                 @if (titleControl().hasError('required')) {
@@ -30,7 +30,7 @@
                 <div class="create-survey__input-field">
                     <input type="date" [min]="today" class="survey__input--small-width survey__input-field"
                         [formControl]="endDateControl()" />
-                    <app-delete-button></app-delete-button>
+                    <app-delete-button (delete)="onClearSurveyEndDate.emit()"></app-delete-button>
                 </div>
             </div>
             <div>
@@ -52,7 +52,7 @@
                 <textarea class="survey__input--standard-width survey__input-field-textarea"
                     [formControl]="descriptionControl()">
                 </textarea>
-                <app-delete-button></app-delete-button>
+                <app-delete-button (delete)="onClearSurveyDescription.emit()"></app-delete-button>
             </div>
         </div>
     </div>

@@ -229,4 +229,22 @@ export class SurveyCreatePage {
     return this.questionsArray.at(questionIndex) as FormGroup;
   }
 
+  /**
+   * Clears the title field 
+   */
+  onClearSurveyTitle() {
+    this.surveyForm.get('title')!.setValue('');
+  }
+
+  /**
+   * Clears the enddate field
+   */
+  onClearSurveyEndDate() {
+    this.surveyForm.get('end_date')!.setValue('');
+  }
+
+  onClearSurveyDescription() {
+    this.surveyForm.get('description')!.setValue('');
+  }
+
 }
