@@ -69,16 +69,18 @@ export class SurveyPage {
 
     if (!idParam || !Number.isInteger(surveyId)) return;
 
-    this.hasUserAlreadyVote.set(
-      localStorage.getItem(`survey_${surveyId}_user_voted`) === 'true',
-    );
-
     try {
+      const survey = await this.surveyService.getSingleSurveyInformation(idParam);
+      this.checkIfSurveyAlreadyPast(survey.end_date);
+
+      this.hasUserAlreadyVote.set(
+        localStorage.getItem(`survey_${surveyId}_user_voted`) === 'true',
+      );
+
       await this.voteService.loadSurveyVotes(surveyId);
     } catch (error) {
-      console.error('Could not load survey votes:', error);
+      console.error('Could not load survey:', error);
     }
-
   }
 
   /**
@@ -118,7 +120,7 @@ export class SurveyPage {
    * @returns 
    */
   async completeSurvey(): Promise<void> {
-    if (this.isSubmitting() || this.hasUserAlreadyVote()) return;
+    if (this.isSubmitting() || this.hasUserAlreadyVote() || this.isSurveyPast) return;
 
     const vote = this.createVotePayload();
 
@@ -205,8 +207,14 @@ export class SurveyPage {
     localStorage.setItem(`survey_${surveyId}_user_voted`, 'true');
   }
 
-  checkIfSurveyAlreadyPast() {
-  
+  checkIfSurveyAlreadyPast(endDate: string | null): void {
+    if (!endDate) {
+      this.isSurveyPast = false;
+      return;
+    }
+
+    const today = new Date().toLocaleDateString('en-CA');
+    this.isSurveyPast = endDate < today;
   }
 
 

@@ -11,8 +11,8 @@
         <!-- Left: Survey Details -->
         <section class="survey-page__content card-survey-details">
             <app-survey-detail (selectionChanged)="updateCurrentVotes($event)"
-                [hasUserAlreadyVoted]="hasUserAlreadyVote()" />
-            <button class="btn btn-complete" [disabled]="isSubmitting() || hasUserAlreadyVote()"
+                [hasUserAlreadyVoted]="hasUserAlreadyVote() || isSurveyPast" />
+            <button class="btn btn-complete" [disabled]="isSubmitting() || hasUserAlreadyVote() || isSurveyPast"
                 (click)="completeSurvey()">
                 Complete Survey
             </button>
