@@ -10,7 +10,4 @@ export class DeleteButton {
 
   delete = output<void>();
 
-  onDelete() {
-    this.delete.emit();
-  }
 }

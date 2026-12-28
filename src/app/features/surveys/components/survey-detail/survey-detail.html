@@ -14,6 +14,7 @@
         @for (question of surveyDetailInformation()?.questions ?? []; track question.id) {
             <app-survey-question-item
               [question]="question"
+              [hasUserAlreadyVoted]="hasUserAlreadyVoted()"
               (selectionChanged)="selectionChanged.emit($event)"
             />
           }

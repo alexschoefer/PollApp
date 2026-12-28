@@ -30,6 +30,8 @@ export class SurveyDetail {
 
   isSurveyAlreadyPast = input<boolean>(false);
 
+  hasUserAlreadyVoted = input(false);
+
   /**
    * A signal that holds a single SurveyListItem object or null, representing the details of a single survey.
    */

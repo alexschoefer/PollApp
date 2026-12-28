@@ -20,6 +20,11 @@ export class SurveyQuestionItem {
 
   selectedOptionIds = signal<string[]>([]);
 
+  isSurveyPast = input<boolean>(false);
+
+  hasUserAlreadyVoted = input(false);
+
+
   /**
    * Checks if the question allows multiple answers.
    * @returns boolean - Returns true if the question allows multiple answers, false otherwise.
@@ -30,6 +35,7 @@ export class SurveyQuestionItem {
 
 
   toggleOption(optionId: string): void {
+    if (this.hasUserAlreadyVoted()) return;
     const currentIds = this.selectedOptionIds();
     let nextIds: string[];
 

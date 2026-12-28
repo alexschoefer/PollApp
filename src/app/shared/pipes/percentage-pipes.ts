@@ -16,6 +16,6 @@ export class PercentagePipe implements PipeTransform {
       }
   
       const percentage = (value / total) * 100;
-      return `${percentage.toFixed(2)}%`;
+      return `${Math.round(percentage)}%`;
     }
   }

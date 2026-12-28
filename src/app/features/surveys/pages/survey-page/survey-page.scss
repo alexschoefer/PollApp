@@ -34,6 +34,7 @@
         font-family: var(--font-family-heading);
         font-size: var(--font-size-text-large);
         text-align: center;
+        margin: 0;
     }
 
     span {
@@ -53,4 +54,19 @@
         font-weight: var(--font-weight-bold);
         color: var(--color-purple-dark);
     }
+}
+
+.survey-page__votes__content {
+    @include mixins.flex-column-space-btw;
+    justify-content: flex-start;
+    height: 100%;
+    gap: 32px;
+}
+
+.survey-page__votes__already-voted {
+    font-family: var(--font-family-text);
+    font-size: var(--font-size-text-medium);
+    font-weight: var(--font-weight-bold);
+    text-align: center;
+    margin-top: 30px;
 }

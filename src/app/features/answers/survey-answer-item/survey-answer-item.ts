@@ -12,4 +12,5 @@ export class SurveyAnswerItem {
   isChecked = input<boolean>(false);
   optionSelected = output<string>();
   //questionId = input.required<string>();
+  isDisabled = input(false);
 }

@@ -1,15 +1,10 @@
 <section class="answer-item">
-    <ul class="answer-item__list">
-        <li
-        class="answer-item__element"
-        (click)="optionSelected.emit(option().id)"
-      >
-        <span
-          class="checkbox-answer"
-          [class.checkbox-answer--checked]="isChecked()"
-        ></span>
-        <span class="answer-item__index">{{ option().order_index }}.</span>
-        <span class="answer-item__text">{{ option().text }}</span>
-      </li>
-    </ul>
+  <ul class="answer-item__list">
+    <li class="answer-item__element" [class.answer-item__element--disabled]="isDisabled()"
+      [attr.aria-disabled]="isDisabled()" (click)="!isDisabled() && optionSelected.emit(option().id)">
+      <span class="checkbox-answer" [class.checkbox-answer--checked]="isChecked()"></span>
+      <span class="answer-item__index">{{ option().order_index }}.</span>
+      <span class="answer-item__text">{{ option().text }}</span>
+    </li>
+  </ul>
 </section>

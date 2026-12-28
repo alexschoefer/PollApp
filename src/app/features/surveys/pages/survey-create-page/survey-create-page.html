@@ -24,6 +24,9 @@
                 [categoryControl]="categoryControl"
                 [descriptionControl]="descriptionControl"
                 [endDateControl]="endDateControl"
+                (onClearSurveyTitle)="onClearSurveyTitle()"
+                (onClearSurveyEndDate)="onClearSurveyEndDate()"
+                (onClearSurveyDescription)="onClearSurveyDescription()"
                 >
                 </app-create-survey>
                 <!-- Create Question Survey -->
