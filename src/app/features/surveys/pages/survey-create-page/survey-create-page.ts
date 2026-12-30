@@ -9,6 +9,7 @@ import {
   FormGroup,
   Validators,
 } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   imports: [CreateSurvey, CreateQuestion],
@@ -29,6 +30,8 @@ export class SurveyCreatePage {
    * Indicates whether the overlay for publishing a survey is open or not.
    */
   isOverlayPublishOpen = signal(false);
+
+  router = inject(Router)
 
   /**
    * Event emitted when the overlay for creating a survey is closed.
@@ -168,10 +171,15 @@ export class SurveyCreatePage {
     this.submitError.set(null);
 
     try {
-      const { error } = await this.surveyService.insertSurvey(surveyPayload);
+      const { data, error } =
+        await this.surveyService.insertSurvey(surveyPayload);
       if (error) throw error;
 
       this.openPublishOverlay();
+      setTimeout(() => {
+        this.closePublishOverlay();
+        this.redirectToSurvey(data.id);
+      }, 3000);
     } catch (error) {
       console.error('Could not publish survey:', error);
       this.submitError.set('The survey could not be published. Please try again.');
@@ -243,8 +251,15 @@ export class SurveyCreatePage {
     this.surveyForm.get('end_date')!.setValue('');
   }
 
+  /**
+   * Clears the description field
+   */
   onClearSurveyDescription() {
     this.surveyForm.get('description')!.setValue('');
+  }
+
+  redirectToSurvey(id: number) {
+    this.router.navigate(['/survey', id]);
   }
 
 }

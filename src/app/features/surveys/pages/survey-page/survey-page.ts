@@ -3,9 +3,7 @@ import { SurveyDetail } from '../../components/survey-detail/survey-detail';
 import { Dialog } from '../../../../shared/components/dialog/dialog';
 import { SurveyCreatePage } from '../survey-create-page/survey-create-page';
 import { Vote } from '../../../../core/interfaces/vote.interface';
-import { SurveyQuestion } from '../../../../core/interfaces/question.interface';
-import { SurveyAnswer } from '../../../../core/interfaces/answer.interface';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink, Router } from '@angular/router';
 import { submit } from '@angular/forms/signals';
 import { VoteService } from '../../../../core/services/vote.service';
 import { SurveyService } from '../../../../core/services/survey';
@@ -13,7 +11,7 @@ import { SurveyVotes } from '../../components/survey-votes/survey-votes';
 
 
 @Component({
-  imports: [SurveyDetail, SurveyVotes, Dialog, SurveyCreatePage],
+  imports: [SurveyDetail, SurveyVotes, Dialog, SurveyCreatePage, RouterLink],
   selector: 'app-survey-page',
   styleUrl: './survey-page.scss',
   templateUrl: './survey-page.html',
@@ -40,6 +38,8 @@ export class SurveyPage {
   votes = this.voteService.votes;
 
   isSurveyPast: boolean = false;
+
+  router = inject(Router);
 
   /**
    * A reactive signal that indicates whether the survey submission is currently in progress.
@@ -120,7 +120,7 @@ export class SurveyPage {
    * @returns 
    */
   async completeSurvey(): Promise<void> {
-    if (this.isSubmitting() || this.hasUserAlreadyVote() || this.isSurveyPast) return;
+    if (this.isSubmitting() || this.hasUserAlreadyVote()) return;
 
     const vote = this.createVotePayload();
 
