@@ -9,6 +9,7 @@ import {
   FormGroup,
   Validators,
 } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   imports: [CreateSurvey, CreateQuestion],
@@ -29,6 +30,8 @@ export class SurveyCreatePage {
    * Indicates whether the overlay for publishing a survey is open or not.
    */
   isOverlayPublishOpen = signal(false);
+
+  router = inject(Router)
 
   /**
    * Event emitted when the overlay for creating a survey is closed.
@@ -141,21 +144,33 @@ export class SurveyCreatePage {
     });
   }
 
-  /**
-   * Submits the survey form.
-   * If the form is invalid, it marks all controls as touched to trigger validation messages.
-   * If the form is valid, it constructs a payload for the survey and sends it to the SurveyService for insertion into the database.
-   * Handles any errors that occur during submission and displays an appropriate error message.
-   * @returns
-   */
-  async submitSurvey() {
-    if (this.surveyForm.invalid) {
-      this.surveyForm.markAllAsTouched();
-      return;
-    }
+  async submitSurvey(): Promise<void> {
+    if (!this.validateSurveyForm()) return;
 
+    this.isSubmittingSurvey.set(true);
+    this.submitError.set(null);
+
+    try {
+      const surveyId = await this.saveSurvey();
+      this.showPublishConfirmation(surveyId);
+    } catch (error) {
+      this.handlePublishError(error);
+    } finally {
+      this.isSubmittingSurvey.set(false);
+    }
+  }
+
+  private validateSurveyForm(): boolean {
+    if (this.surveyForm.valid) return true;
+
+    this.surveyForm.markAllAsTouched();
+    return false;
+  }
+
+  private createSurveyPayload(): SurveyInsert {
     const formValue = this.surveyForm.getRawValue();
-    const surveyPayload: SurveyInsert = {
+
+    return {
       title: (formValue.title ?? '').trim(),
       description: (formValue.description ?? '').trim() || null,
       end_date: formValue.end_date || null,
@@ -163,21 +178,31 @@ export class SurveyCreatePage {
       category: formValue.category ?? '',
       questions: formValue.questions,
     };
+  }
 
-    this.isSubmittingSurvey.set(true);
-    this.submitError.set(null);
+  private async saveSurvey(): Promise<number> {
+    const { data, error } = await this.surveyService.insertSurvey(
+      this.createSurveyPayload(),
+    );
 
-    try {
-      const { error } = await this.surveyService.insertSurvey(surveyPayload);
-      if (error) throw error;
+    if (error) throw error;
+    if (!data) throw new Error('Supabase returned no survey.');
 
-      this.openPublishOverlay();
-    } catch (error) {
-      console.error('Could not publish survey:', error);
-      this.submitError.set('The survey could not be published. Please try again.');
-    } finally {
-      this.isSubmittingSurvey.set(false);
-    }
+    return data.id;
+  }
+
+  private showPublishConfirmation(surveyId: number): void {
+    this.openPublishOverlay();
+
+    setTimeout(() => {
+      this.closePublishOverlay();
+      this.redirectToSurvey(surveyId);
+    }, 3000);
+  }
+
+  private handlePublishError(error: unknown): void {
+    console.error('Could not publish survey:', error);
+    this.submitError.set('The survey could not be published. Please try again.');
   }
 
   openPublishOverlay() {
@@ -243,8 +268,14 @@ export class SurveyCreatePage {
     this.surveyForm.get('end_date')!.setValue('');
   }
 
+  /**
+   * Clears the description field
+   */
   onClearSurveyDescription() {
     this.surveyForm.get('description')!.setValue('');
   }
 
+  redirectToSurvey(id: number) {
+    this.router.navigate(['/survey', id]);
+  }
 }

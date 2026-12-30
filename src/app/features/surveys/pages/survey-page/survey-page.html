@@ -1,7 +1,7 @@
 <div class="container">
     <header class="survey-page-header">
         <nav>
-            <img src="assets/images/logos/logo_dark.png" alt="PollApp Logo dark">
+            <img routerLink="/" src="assets/images/logos/logo_dark.png" alt="PollApp Logo dark">
         </nav>
     </header>
     <app-dialog>
@@ -38,6 +38,10 @@
                 }
                 @if (hasUserAlreadyVote()) {
                 <p class="survey-page__votes__already-voted">You have already voted in this survey.</p>
+                }
+
+                @if(isSurveyPast) {
+                    <p class="survey-page__survey_past">This survey has already ended.</p>
                 }
             </div>
         </section>
