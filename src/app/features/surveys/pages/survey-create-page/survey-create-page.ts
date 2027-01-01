@@ -128,6 +128,13 @@ export class SurveyCreatePage {
     answersArray.push(answer);
   }
 
+  /**
+   * Deletes an answer option from a specific question in the survey form.
+   * If the question has only two answer options, the method clears the text of the option instead of removing it to ensure that each question has at least two options.
+   * @param questionIndex 
+   * @param optionIndex 
+   * @returns 
+   */
   deleteAnswer(questionIndex: number, optionIndex: number) {
     const answerCharacter = ['A', 'B', 'C', 'D', 'E', 'F'];
     const answersArray = this.getAnswersArray(questionIndex);
@@ -144,6 +151,12 @@ export class SurveyCreatePage {
     });
   }
 
+  /**
+   * Submits the survey form after validating it. 
+   * If the form is valid, it attempts to save the survey to the database and shows a confirmation overlay upon success. 
+   * If an error occurs during submission, it handles the error and displays an appropriate message.
+   * @returns false if the survey form is invalid, true otherwise
+   */
   async submitSurvey(): Promise<void> {
     if (!this.validateSurveyForm()) return;
 
@@ -160,6 +173,11 @@ export class SurveyCreatePage {
     }
   }
 
+  /**
+   * Validates the survey form. 
+   * If the form is invalid, it marks all controls as touched to trigger validation messages.
+   * @returns true if the survey form is valid, false otherwise. If the form is invalid, it marks all controls as touched to trigger validation messages.
+   */
   private validateSurveyForm(): boolean {
     if (this.surveyForm.valid) return true;
 
@@ -167,6 +185,11 @@ export class SurveyCreatePage {
     return false;
   }
 
+  /**
+   * Create the payload for inserting a new survey into the database.
+   * This method extracts the values from the survey form, trims whitespace from the title and description, and constructs a SurveyInsert object that can be sent to the database.
+   * @returns A SurveyInsert object containing the data from the survey form, formatted for insertion into the database.
+   */
   private createSurveyPayload(): SurveyInsert {
     const formValue = this.surveyForm.getRawValue();
 
@@ -180,6 +203,11 @@ export class SurveyCreatePage {
     };
   }
 
+  /**
+   * Save the survey to the database using the SurveyService.
+   * This method calls the insertSurvey method of the SurveyService with the payload created from the survey form.
+   * @returns The ID of the newly created survey after it has been successfully inserted into the database.
+   */
   private async saveSurvey(): Promise<number> {
     const { data, error } = await this.surveyService.insertSurvey(
       this.createSurveyPayload(),
@@ -191,6 +219,10 @@ export class SurveyCreatePage {
     return data.id;
   }
 
+  /**
+   * Displays a confirmation overlay indicating that the survey has been successfully published.
+   * @param surveyId 
+   */
   private showPublishConfirmation(surveyId: number): void {
     this.openPublishOverlay();
 
@@ -200,15 +232,27 @@ export class SurveyCreatePage {
     }, 3000);
   }
 
+  /**
+   * Handles errors that occur during the survey publishing process.
+   * @param error 
+   */
   private handlePublishError(error: unknown): void {
     console.error('Could not publish survey:', error);
     this.submitError.set('The survey could not be published. Please try again.');
   }
 
+  /**
+   * Opens the overlay for publishing a survey. 
+   * This method sets the isOverlayPublishOpen signal to true, indicating that the overlay should be displayed.
+   */
   openPublishOverlay() {
     this.isOverlayPublishOpen.set(true);
   }
 
+  /**
+   * Closes the overlay for publishing a survey.
+   * This method sets the isOverlayPublishOpen signal to false, indicating that the overlay should be hidden.
+   */
   closePublishOverlay() {
     this.isOverlayPublishOpen.set(false);
   }
@@ -275,6 +319,10 @@ export class SurveyCreatePage {
     this.surveyForm.get('description')!.setValue('');
   }
 
+  /**
+   * Navigate to the survey page after successful submission.
+   * @param id 
+   */
   redirectToSurvey(id: number) {
     this.router.navigate(['/survey', id]);
   }

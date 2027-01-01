@@ -38,6 +38,11 @@ export class SurveyVotes {
    */
   currentVotes = input<string[]>([]);
 
+  /**
+   * Count the number of votes for a specific answer option.
+   * @param optionId 
+   * @returns 
+   */
   countVotesForOption(optionId: string): number {
     const submittedCount = this.votes().filter((vote) =>
       vote.answers.some(
@@ -52,6 +57,10 @@ export class SurveyVotes {
     return submittedCount + previewCount;
   }
 
+  /**
+   * Count the total number of responses for the survey question.
+   * @returns 
+   */
   countResponsesForQuestion(): number {
     const submittedCount = this.votes().filter((vote) =>
       vote.answers.some(
@@ -66,6 +75,11 @@ export class SurveyVotes {
     return submittedCount + previewCount;
   }
   
+  /**
+   * Calculate the percentage of votes for a specific answer option.
+   * @param optionId 
+   * @returns 
+   */
   getPercentageForOption(optionId: string): number {
     const total = this.countResponsesForQuestion();
   
