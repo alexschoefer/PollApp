@@ -102,15 +102,15 @@ export class SurveyService {
 
     async getSingleSurveyInformation(surveyId: string): Promise<Survey> {
         const { data, error } = await this.supabase.client
-          .from('surveys')
-          .select('*')
-          .eq('id', surveyId)
-          .single();
-      
+            .from('surveys')
+            .select('*')
+            .eq('id', surveyId)
+            .single();
+
         if (error) throw error;
-      
+
         const survey = data as Survey;
         this.singleSurvey.set(survey);
         return survey;
-      }
+    }
 }

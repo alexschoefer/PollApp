@@ -34,9 +34,19 @@ export class SurveyPage {
    */
   private readonly voteService = inject(VoteService);
 
+  /**
+   * 
+   */
   survey = this.surveyService.singleSurvey;
+
+  /**
+   * Votes are retrieved from the VoteService and stored in a reactive signal to allow for dynamic updates in the UI when votes change.
+   */
   votes = this.voteService.votes;
 
+  /**
+   * A boolean flag that indicates whether the survey has already ended based on its end date. This is used to determine if voting is still allowed.
+   */
   isSurveyPast: boolean = false;
 
   router = inject(Router);
@@ -116,7 +126,9 @@ export class SurveyPage {
   }
 
   /**
-   * 
+   * Complete the survey by submitting the current votes to the backend.
+   * This method first checks if a submission is already in progress or if the user has already voted.
+   * If not, it creates a vote payload and attempts to persist it using the VoteService.
    * @returns 
    */
   async completeSurvey(): Promise<void> {
@@ -201,12 +213,21 @@ export class SurveyPage {
     );
   }
 
+  /**
+   * Save the current user's voting status to local storage to prevent multiple votes for the same survey.
+   * @returns 
+   */
   saveCurrentUserToLocalStorage(): void {
     const surveyId = this.route.snapshot.paramMap.get('id');
     if (!surveyId) return;
     localStorage.setItem(`survey_${surveyId}_user_voted`, 'true');
   }
 
+  /**
+   * Check if the survey has already ended based on its end date.
+   * @param endDate The end date of the survey in string format (YYYY-MM-DD) or null if not available.
+   * @returns 
+   */
   checkIfSurveyAlreadyPast(endDate: string | null): void {
     if (!endDate) {
       this.isSurveyPast = false;
@@ -216,6 +237,4 @@ export class SurveyPage {
     const today = new Date().toLocaleDateString('en-CA');
     this.isSurveyPast = endDate < today;
   }
-
-
 }

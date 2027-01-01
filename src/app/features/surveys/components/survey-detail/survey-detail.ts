@@ -37,19 +37,25 @@ export class SurveyDetail {
    */
   surveyDetailInformation = this.surveyService.singleSurvey;
 
+  /**
+   * Formats a date string into a more readable format using the local date string representation.
+   * @param dateString 
+   * @returns 
+   */
   formatDate(dateString: string | null): string {
     if (!dateString) return '';
     const date = new Date(dateString);
     return date.toLocaleDateString();
   }
 
+  /**
+   * Lifecycle hook that is called after the component has been initialized. 
+   * It retrieves the survey ID from the route parameters and fetches the corresponding survey information using the SurveyService.
+   */
   ngOnInit() {
     let currentSurveyId = this.route.snapshot.paramMap.get('id');
     if(currentSurveyId) {
       this.surveyService.getSingleSurveyInformation(currentSurveyId)
     }
   }
-
-
-
 }

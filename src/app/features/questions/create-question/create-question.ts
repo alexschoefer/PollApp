@@ -18,7 +18,7 @@ export class CreateQuestion {
   isVisible: boolean = false;
 
   /**
-   * 
+   * The index of the question number in the form array. This is used to identify which question is being edited or deleted.
    */
   questionNumberIndex = input<number>();
 

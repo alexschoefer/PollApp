@@ -33,7 +33,11 @@ export class SurveyQuestionItem {
     return this.question().allow_multiple === true;
   }
 
-
+  /**
+   * Toogle the selection of an option for the survey question. If the user has already voted, it does nothing.
+   * @param optionId 
+   * @returns 
+   */
   toggleOption(optionId: string): void {
     if (this.hasUserAlreadyVoted()) return;
     const currentIds = this.selectedOptionIds();

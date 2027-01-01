@@ -17,6 +17,10 @@ export class SurveyList {
 
   filter = input<'ending-soon' | 'active' | 'past'>('ending-soon');
 
+  /**
+   * Lifecycle hook that is called after the component has been initialized.
+   * It fetches the surveys based on the selected filter (ending soon or published) and updates the surveys signal.
+   */
   async ngOnInit(): Promise<void> {
     try {
       const surveys = this.filter() === 'ending-soon'
@@ -35,28 +39,32 @@ export class SurveyList {
    */
   calculateRemainingDays(endDate: string | null): string {
     if (!endDate) return 'No end date';
-  
+
     const [year, month, day] = endDate.split('-').map(Number);
     const endDateUtc = Date.UTC(year, month - 1, day);
-  
+
     const today = new Date();
     const todayUtc = Date.UTC(
       today.getFullYear(),
       today.getMonth(),
       today.getDate(),
     );
-  
+
     const remainingDays = Math.ceil(
       (endDateUtc - todayUtc) / (1000 * 60 * 60 * 24),
     );
-  
+
     if (remainingDays < 0) return 'Survey expired';
     if (remainingDays === 0) return 'Ends today';
     if (remainingDays === 1) return 'Ends in 1 day';
-  
+
     return `Ends in ${remainingDays} days`;
   }
 
+  /**
+   * Filter the surveys based on the selected status filter (ending soon, active, or past) and the selected category.
+   * @returns An array of SurveyListItem objects that have been filtered based on the selected status filter (ending soon, active, or past) and the selected category.
+   */
   filteredSurveys(): SurveyListItem[] {
     let surveylist = [...this.surveys()];
     surveylist = this.filterSurveys(surveylist);
@@ -64,7 +72,10 @@ export class SurveyList {
     return surveylist;
   }
 
-  /** Applies the selected status filter (ending soon, active, or past). */
+  /** 
+   * Applies the selected status filter (ending soon, active, or past). 
+   * 
+  */
   private filterSurveys(surveys: SurveyListItem[]): SurveyListItem[] {
     const today = this.getTodayDate();
 
@@ -86,7 +97,9 @@ export class SurveyList {
     return surveys;
   }
 
-  /** Applies the selected category; null and "All surveys" mean no category filter. */
+  /** 
+   * Applies the selected category; null and "All surveys" mean no category filter. 
+  */
   private filterByCategory(surveys: SurveyListItem[]): SurveyListItem[] {
     const category = this.selectedCategory();
     if (!category || category === 'All surveys') {
@@ -96,11 +109,14 @@ export class SurveyList {
     return surveys.filter((survey) => survey.category === category);
   }
 
+  /**
+   * Get the current date in the format 'YYYY-MM-DD'.
+   * @returns The current date in the format 'YYYY-MM-DD'.
+   */
   private getTodayDate(): string {
     const today = new Date();
     const month = String(today.getMonth() + 1).padStart(2, '0');
     const day = String(today.getDate()).padStart(2, '0');
     return `${today.getFullYear()}-${month}-${day}`;
   }
-
 }
